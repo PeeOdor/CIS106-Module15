@@ -1,34 +1,26 @@
-# Module 14 - Problem 1
-# Piotr Olechno
-# Simple Employee class with a bonus method
-
-
+#define the object
 class Employee:
-    """Represents an employee with a first name, last name, and salary."""
-
-    def __init__(self, first, last, salary):
+    def __init__(self, first, last, pay):
         self.first = first
         self.last = last
-        self.salary = salary
-        self.email = first.lower() + "." + last.lower() + "@company.com"
+        self.pay = pay
+        self.email = first + '.' + last + '@company.com'
 
-    def fullname(self):
-        return f"{self.first} {self.last}"
+    def bonus(self, rate):
+        b = float(rate) * float(self.pay)
+        return b
 
-    def compute_bonus(self, bonus_rate):
-        """Return the bonus: bonus rate x salary."""
-        return bonus_rate * self.salary
+# instantiate the object
+empl1 = Employee('Frank', 'Alvino', 60000.00)
 
+#use the object
+print(empl1.email)
+print(empl1.first)
+print(empl1.last)
+print(empl1.pay)
+print(empl1.bonus(0.10))
+print(empl1.bonus(0.20))
 
-# Test the class
-emp_1 = Employee("Corey", "Smith", 50000)
-emp_2 = Employee("Test", "User", 60000)
-
-print("Employee 1:", emp_1.fullname(), "|", emp_1.email, "| Salary: $" + format(emp_1.salary, ",.2f"))
-print("Employee 2:", emp_2.fullname(), "|", emp_2.email, "| Salary: $" + format(emp_2.salary, ",.2f"))
-print()
-
-# Demonstrate the bonus method
-rate = float(input(f"Enter a bonus rate for {emp_1.fullname()} (e.g. 0.10 for 10%): "))
-bonus = emp_1.compute_bonus(rate)
-print(f"{emp_1.fullname()}'s bonus at a rate of {rate:.2%} is ${bonus:,.2f}")
+# enter a bonus rate and display the bonus
+rate = float(input("Enter a bonus rate (e.g. 0.10 for 10%): "))
+print(f"Bonus for {empl1.first} {empl1.last}: ${empl1.bonus(rate):,.2f}")
